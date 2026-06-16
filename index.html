@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRUTAL BURGER | Las Hamburguesas Más Brutales</title>
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Las hamburguesas más brutales y salvajes de la ciudad. Carne fresca todos los días, pan artesanal e ingredientes locales premium. ¡Pide la tuya ya!">
+    <meta name="keywords" content="hamburguesas, brutal burger, smash burger, street food, comida urbana, restaurante, hamburguesería">
+    
+    <!-- Google Fonts: Oswald (Títulos impactantes) y Outfit (Texto de lectura limpio) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- DISEÑO SYSTEM & VARIABLES --- */
+        :root {
+            --color-bg-primary: #0a0a0a;
+            --color-bg-secondary: #121212;
+            --color-card-bg: #1a1a1a;
+            --color-accent-red: #FF2D2D;
+            --color-accent-red-hover: #D61C1C;
+            --color-accent-yellow: #FFB800;
+            --color-accent-yellow-hover: #E09F00;
+            --color-text-white: #ffffff;
+            --color-text-muted: #b0b0b0;
+            --color-border: rgba(255, 255, 255, 0.08);
+            
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --transition-fast: all 0.2s ease;
+        }
+
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-accent-red) var(--color-bg-primary);
+        }
+
+        body {
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-white);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Text selection style */
+        ::selection {
+            background-color: var(--color-accent-red);
+            color: var(--color-text-white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-badge {
+            background-color: rgba(255, 184, 0, 0.1);
+            color: var(--color-accent-yellow);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 184, 0, 0.2);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .section-title span {
+            color: var(--color-accent-red);
+            position: relative;
+        }
+
+        .section-title span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--color-accent-red);
+            transform: skewX(-15deg);
+        }
+
+        /* --- ANIMATIONS & REVEALS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay helper classes for staggered entries */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* --- HEADER / NAVBAR --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0);
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid rgba(255, 255, 255, 0);
+        }
+
+        .header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 12px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .header.scrolled .navbar {
+            padding: 10px 0;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .logo i {
+            color: var(--color-accent-yellow);
+            filter: drop-shadow(0 0 8px rgba(255, 184, 0, 0.4));
+        }
+
+        .logo span {
+            color: var(--color-accent-red);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent-yellow);
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent-yellow);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu Icon */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            width: 30px;
+            height: 24px;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-text-white);
+            border-radius: 3px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+            background-color: var(--color-accent-red);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+            background-color: var(--color-accent-red);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 1) 100%), 
+                        url('https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=1600') no-repeat center center/cover;
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 45, 45, 0.08) 0%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            padding: 0 20px;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-display);
+            color: var(--color-accent-yellow);
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            text-shadow: 0 10px 35px rgba(0,0,0,0.8);
+        }
+
+        .hero-title span {
+            color: var(--color-accent-red);
+            display: block;
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            transform: skew(-5deg);
+        }
+
+        .hero-buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 16px 36px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent-red);
+            color: var(--color-text-white);
+            border: 2px solid var(--color-accent-red);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-red-hover);
+            border-color: var(--color-accent-red-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 45, 45, 0.45);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text-white);
+            border: 2px solid var(--color-text-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-text-white);
+            color: var(--color-bg-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            background-color: var(--color-bg-secondary);
+            padding: 120px 0;
+            position: relative;
+        }
+
+        /* Subtle overlay pattern */
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 45, 45, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 45, 45, 0.2);
+        }
+
+        .menu-card-img-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.08) rotate(1deg);
+            filter: brightness(1.1);
+        }
+
+        /* Tag over image */
+        .menu-card-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--color-accent-yellow);
+            color: var(--color-bg-primary);
+            font-family: var(--font-display);
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .menu-card-body {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            color: var(--color-text-white);
+        }
+
+        .menu-card-desc {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            border-top: 1px solid var(--color-border);
+            padding-top: 20px;
+        }
+
+        .menu-card-price {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-accent-yellow);
+        }
+
+        .btn-order {
+            background-color: var(--color-accent-red);
+            color: var(--color-text-white);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
+        }
+
+        .btn-order:hover {
+            background-color: var(--color-accent-red-hover);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 45, 45, 0.3);
+        }
+
+        /* --- NOSOTROS (ABOUT) SECTION --- */
+        .about-section {
+            background-color: var(--color-bg-primary);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 184, 0, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .about-content-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .about-lead {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+            color: var(--color-text-white);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--color-accent-red);
+            padding-left: 20px;
+        }
+
+        .about-description {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .about-feat-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .about-feat-item i {
+            color: var(--color-accent-yellow);
+            font-size: 1.5rem;
+            margin-top: 3px;
+        }
+
+        .about-feat-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .about-feat-desc {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            height: 450px;
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.8), transparent);
+            z-index: 1;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: var(--transition-smooth);
+        }
+
+        .about-image-wrapper:hover .about-img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .about-stamp {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stamp-badge {
+            background-color: var(--color-accent-red);
+            color: var(--color-text-white);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 6px;
+            box-shadow: 0 10px 20px rgba(255, 45, 45, 0.3);
+            transform: rotate(-5deg);
+        }
+
+        /* --- CONTACTO SECTION --- */
+        .contact-section {
+            background-color: var(--color-bg-secondary);
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        .contact-info-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background-color: var(--color-card-bg);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(255, 184, 0, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 45, 45, 0.1);
+            color: var(--color-accent-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 45, 45, 0.2);
+        }
+
+        .contact-item:nth-child(even) .contact-item-icon {
+            background-color: rgba(255, 184, 0, 0.1);
+            color: var(--color-accent-yellow);
+            border: 1px solid rgba(255, 184, 0, 0.2);
+        }
+
+        .contact-item-content h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .contact-item-content p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Modern styled mock map block / contact visual */
+        .contact-visual-wrapper {
+            background: linear-gradient(135deg, #1c1c1c 0%, #111 100%);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .contact-visual-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 45, 45, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .visual-logo {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent-yellow);
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .visual-logo span {
+            color: var(--color-accent-red);
+        }
+
+        .visual-moto {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            color: var(--color-text-white);
+            max-width: 300px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .visual-decor {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-border), transparent);
+            margin: 20px 0;
+        }
+
+        .visual-hours-badge {
+            background: rgba(255, 45, 45, 0.1);
+            color: var(--color-accent-red);
+            border: 1px solid rgba(255, 45, 45, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--color-bg-primary);
+            border-top: 1px solid var(--color-border);
+            padding: 60px 0 40px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo span {
+            color: var(--color-accent-red);
+        }
+
+        .footer-logo i {
+            color: var(--color-accent-yellow);
+            margin-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: var(--color-text-white);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            color: var(--color-bg-primary);
+            transform: translateY(-5px);
+        }
+
+        .social-link.instagram:hover {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285aeb 90%);
+            color: var(--color-text-white);
+            border-color: transparent;
+        }
+
+        .social-link.facebook:hover {
+            background-color: #1877F2;
+            color: var(--color-text-white);
+            border-color: transparent;
+        }
+
+        .social-link.tiktok:hover {
+            background-color: #010101;
+            color: var(--color-text-white);
+            border-color: #ff0050;
+            box-shadow: 0 0 10px rgba(255,0,80,0.5), 0 0 5px rgba(0,242,254,0.5);
+        }
+
+        .copyright {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background-color: var(--color-card-bg);
+            border-left: 5px solid var(--color-accent-red);
+            border-top: 1px solid var(--color-border);
+            border-right: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            padding: 20px 24px;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            pointer-events: auto;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            opacity: 0;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 1.8rem;
+            color: var(--color-accent-yellow);
+            flex-shrink: 0;
+            animation: bounceBurger 1s infinite alternate;
+        }
+
+        .toast-content {
+            flex-grow: 1;
+        }
+
+        .toast-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            color: var(--color-text-white);
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .toast-message {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .toast-close {
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+            padding: 5px;
+        }
+
+        .toast-close:hover {
+            color: var(--color-accent-red);
+        }
+
+        @keyframes bounceBurger {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-4px) scale(1.05); }
+        }
+
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 1024px) {
+            .about-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .about-image-wrapper {
+                height: 380px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background-color: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 35px;
+                transition: var(--transition-smooth);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+                border-left: 1px solid var(--color-border);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding-top: 80px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .toast-container {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .toast {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-header {
+                margin-bottom: 40px;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-lead {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#inicio" class="logo" id="logo-nav">
+                    <i class="fa-solid fa-burger"></i> BRUTAL<span>BURGER</span>
+                </a>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#menu" class="nav-link">Menú</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+
+                <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- --- HERO SECTION --- -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="hero-tagline reveal">¡Sabor sin Límites!</span>
+            <h1 class="hero-title reveal delay-100">
+                Las hamburguesas <span>más brutales</span> de la ciudad
+            </h1>
+            <div class="hero-buttons reveal delay-200">
+                <a href="#menu" class="btn btn-primary">
+                    Ver Menú <i class="fa-solid fa-arrow-down-long"></i>
+                </a>
+                <a href="#contacto" class="btn btn-secondary">Cómo llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MENU SECTION --- -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Nuestra Especialidad</span>
+                <h2 class="section-title">El Menú <span>Brutal</span></h2>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Tarjeta 1 -->
+                <article class="menu-card reveal">
+                    <div class="menu-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="The Classic Brutal" class="menu-card-img">
+                        <span class="menu-card-tag">Más Vendida</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">The Classic Brutal</h3>
+                        <p class="menu-card-desc">La clásica con doble carne, lechuga, tomate y salsa secreta.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$18.000</span>
+                            <button class="btn-order btn-order-action">
+                                Pedir ahora <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="menu-card reveal delay-100">
+                    <div class="menu-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=400" alt="Double Smash" class="menu-card-img">
+                        <span class="menu-card-tag">Smash</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">Double Smash</h3>
+                        <p class="menu-card-desc">Dos carnes aplastadas, queso americano derretido y cebolla caramelizada.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$24.000</span>
+                            <button class="btn-order btn-order-action">
+                                Pedir ahora <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="menu-card reveal delay-200">
+                    <div class="menu-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400" alt="BBQ Monster" class="menu-card-img">
+                        <span class="menu-card-tag">Recomendada</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">BBQ Monster</h3>
+                        <p class="menu-card-desc">Carne ahumada, tocino crocante, aros de cebolla y salsa BBQ.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$26.000</span>
+                            <button class="btn-order btn-order-action">
+                                Pedir ahora <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4 -->
+                <article class="menu-card reveal">
+                    <div class="menu-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400" alt="Spicy Inferno" class="menu-card-img">
+                        <span class="menu-card-tag">Picante 🔥</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">Spicy Inferno</h3>
+                        <p class="menu-card-desc">Jalapeños frescos, salsa picante, queso pepper jack y chile.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$22.000</span>
+                            <button class="btn-order btn-order-action">
+                                Pedir ahora <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 5 -->
+                <article class="menu-card reveal delay-100">
+                    <div class="menu-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400" alt="Cheese Overload" class="menu-card-img">
+                        <span class="menu-card-tag">Extra Queso</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">Cheese Overload</h3>
+                        <p class="menu-card-desc">Triple queso derretido, pepinillos y mostaza artesanal.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$20.000</span>
+                            <button class="btn-order btn-order-action">
+                                Pedir ahora <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 6 -->
+                <article class="menu-card reveal delay-200">
+                    <div class="menu-card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400" alt="The Veggie Beast" class="menu-card-img">
+                        <span class="menu-card-tag">Vegetariana</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">The Veggie Beast</h3>
+                        <p class="menu-card-desc">Medallón vegetal, aguacate, tomate asado y mayonesa de cilantro.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$19.000</span>
+                            <button class="btn-order btn-order-action">
+                                Pedir ahora <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- NOSOTROS (ABOUT) SECTION --- -->
+    <section class="about-section" id="nosotros">
+        <div class="container">
+            <div class="about-content-wrapper">
+                <div class="about-text-container reveal">
+                    <span class="section-badge">Nuestra Esencia</span>
+                    <h2 class="section-title" style="margin-bottom: 25px;">Quiénes <span>Somos</span></h2>
+                    <p class="about-lead">No somos un fast food, somos una experiencia brutal.</p>
+                    <p class="about-description">
+                        Desde 2018 hacemos las hamburguesas más brutales de la ciudad. Usamos carne fresca todos los días, pan artesanal e ingredientes locales de la mejor calidad. Llevamos el street food al siguiente nivel, dándolo todo en cada preparación.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="about-feat-item">
+                            <i class="fa-solid fa-cow"></i>
+                            <div>
+                                <h4 class="about-feat-title">Carne 100% Fresca</h4>
+                                <p class="about-feat-desc">Molida a diario sin conservantes.</p>
+                            </div>
+                        </div>
+                        <div class="about-feat-item">
+                            <i class="fa-solid fa-bread-slice"></i>
+                            <div>
+                                <h4 class="about-feat-title">Pan Artesanal</h4>
+                                <p class="about-feat-desc">Pan brioche horneado localmente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image-wrapper reveal delay-200">
+                    <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600" alt="Local Brutal Burger" class="about-img">
+                    <div class="about-stamp">
+                        <div class="stamp-badge">DESDE 2018</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- CONTACTO SECTION --- -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">¿Dónde encontrar la bestia?</span>
+                <h2 class="section-title">Encuéntranos / <span>Contacto</span></h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-container reveal">
+                    <div class="contact-details">
+                        <!-- Dirección -->
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Dirección</h4>
+                                <p>Calle 45 #23-10, Local 5</p>
+                            </div>
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Teléfono</h4>
+                                <p>+57 300 123 4567</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <p>contacto@brutalburger.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Decor Block (Urban/Street styled mock card) -->
+                <div class="contact-visual-wrapper reveal delay-200">
+                    <div class="visual-logo">BRUTAL<span>BURGER</span></div>
+                    <h3 class="visual-moto">Nacidos en la calle. Servidos con actitud.</h3>
+                    <div class="visual-decor"></div>
+                    <div class="contact-item-content" style="margin-bottom: 20px;">
+                        <h4 style="color: var(--color-accent-yellow);">Horario de Atención</h4>
+                        <p style="color: var(--color-text-white); font-weight: 500; font-size: 1.1rem; margin-top: 5px;">
+                            Lunes a Domingo<br>12:00pm - 11:00pm
+                        </p>
+                    </div>
+                    <div class="visual-hours-badge">
+                        <i class="fa-solid fa-clock"></i> Cocina Abierta Hoy
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <i class="fa-solid fa-burger"></i> BRUTAL<span>BURGER</span>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link instagram" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link facebook" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link tiktok" aria-label="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+
+            <p class="copyright">&copy; 2025 Brutal Burger. Todos los derechos reservados. Street food con actitud.</p>
+        </div>
+    </footer>
+
+    <!-- --- TOAST CONTAINER FOR ORDERS --- -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. MOBILE NAVBAR MENU TOGGLE
+            const navToggle = document.getElementById('nav-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', () => {
+                    navToggle.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                    
+                    // Prevent body scroll when menu is open on mobile
+                    document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+                });
+
+                // Close menu when a link is clicked
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navToggle.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        document.body.style.overflow = '';
+                    });
+                });
+            }
+
+            // 2. STICKY NAVBAR COLOR CHANGE ON SCROLL
+            const header = document.getElementById('header');
+            
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Check initially on load
+
+            // 3. SCROLL REVEAL ANIMATIONS (INTERSECTION OBSERVER)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Once it has animated, we don't need to observe it anymore
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px' // Triggers slightly before element comes fully into view
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 4. "PEDIR AHORA" CLICK ACTION & TOAST NOTIFICATION
+            const orderButtons = document.querySelectorAll('.btn-order-action');
+            const toastContainer = document.getElementById('toast-container');
+
+            const showToast = (burgerName) => {
+                // Create toast element
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                
+                toast.innerHTML = `
+                    <div class="toast-icon">
+                        <i class="fa-solid fa-burger"></i>
+                    </div>
+                    <div class="toast-content">
+                        <h4 class="toast-title">¡Pedido enviado!</h4>
+                        <p class="toast-message">Te contactamos pronto por tu <strong>${burgerName}</strong> 🍔</p>
+                    </div>
+                    <button class="toast-close" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                `;
+
+                // Add to container
+                toastContainer.appendChild(toast);
+
+                // Animate entrance
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 10);
+
+                // Auto dismiss after 4 seconds
+                const dismissTimeout = setTimeout(() => {
+                    dismissToast(toast);
+                }, 4000);
+
+                // Manual close click
+                const closeBtn = toast.querySelector('.toast-close');
+                closeBtn.addEventListener('click', () => {
+                    clearTimeout(dismissTimeout);
+                    dismissToast(toast);
+                });
+            };
+
+            const dismissToast = (toast) => {
+                toast.classList.remove('show');
+                // Wait for CSS slide out transition, then delete from DOM
+                toast.addEventListener('transitionend', () => {
+                    toast.remove();
+                });
+            };
+
+            orderButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Find the burger name in the card parent
+                    const card = e.target.closest('.menu-card');
+                    const burgerName = card ? card.querySelector('.menu-card-title').textContent : 'Hamburguesa';
+                    showToast(burgerName);
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
